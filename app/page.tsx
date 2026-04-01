@@ -5,8 +5,6 @@ import {
   CheckCircle,
   Ruler,
   Palette,
-  Clock,
-  Shield,
   ArrowRight,
 } from 'lucide-react';
 
@@ -25,9 +23,6 @@ export default function HomePage() {
             </a>
             <a href="#hoe-het-werkt" className="hidden text-sm text-white/70 transition-colors hover:text-white sm:block">
               Hoe het werkt
-            </a>
-            <a href="#prijzen" className="hidden text-sm text-white/70 transition-colors hover:text-white sm:block">
-              Prijzen
             </a>
             <a
               href={`${APP_URL}/dashboard`}
@@ -77,7 +72,7 @@ export default function HomePage() {
               Bekijk hoe het werkt
             </a>
           </div>
-          <p className="mt-4 text-sm text-white/50">Geen creditcard nodig · 3 gratis calculaties</p>
+          <p className="mt-4 text-sm text-white/50">Gratis tijdens de beta · Direct aan de slag</p>
         </div>
       </section>
 
@@ -157,55 +152,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Pricing */}
-      <section id="prijzen" className="py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="text-center">
-            <h2 className="font-display text-3xl font-bold text-navy sm:text-4xl">
-              Eenvoudige prijzen
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-navy/60">
-              Start gratis. Upgrade wanneer je wilt.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <PriceCard
-              name="Proberen"
-              price="Gratis"
-              period=""
-              features={['3 calculaties per maand', '1 gebruiker', 'PDF offertes']}
-              cta="Gratis starten"
-              highlighted={false}
-            />
-            <PriceCard
-              name="Starter"
-              price="€29"
-              period="/maand"
-              features={['20 calculaties per maand', '1 gebruiker', 'PDF offertes', 'E-mail versturen']}
-              cta="Start nu"
-              highlighted={false}
-            />
-            <PriceCard
-              name="Pro"
-              price="€59"
-              period="/maand"
-              features={['Onbeperkt calculaties', '3 gebruikers', 'Klantportaal', 'Digitaal akkoord', 'Eigen branding']}
-              cta="Start nu"
-              highlighted={true}
-            />
-            <PriceCard
-              name="Bedrijf"
-              price="€99"
-              period="/maand"
-              features={['Onbeperkt calculaties', 'Onbeperkt gebruikers', 'Alles van Pro', 'Prioriteit support']}
-              cta="Neem contact op"
-              highlighted={false}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="bg-copper py-24">
         <div className="mx-auto max-w-3xl px-6 text-center">
@@ -213,7 +159,7 @@ export default function HomePage() {
             Klaar om professioneler te offreren?
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-white/80">
-            Probeer SchilderCalc gratis. Geen creditcard nodig, direct aan de slag.
+            SchilderCalc is momenteel in beta en volledig gratis te gebruiken. Direct aan de slag.
           </p>
           <a
             href={`${APP_URL}/aanmelden`}
@@ -232,7 +178,7 @@ export default function HomePage() {
             <span className="font-display text-lg font-bold text-navy">SchilderCalc</span>
             <div className="flex items-center gap-6 text-sm text-navy/60">
               <a href="#features" className="transition-colors hover:text-navy">Features</a>
-              <a href="#prijzen" className="transition-colors hover:text-navy">Prijzen</a>
+              <a href="#hoe-het-werkt" className="transition-colors hover:text-navy">Hoe het werkt</a>
               <a href={`${APP_URL}/dashboard`} className="transition-colors hover:text-navy">Inloggen</a>
             </div>
           </div>
@@ -298,57 +244,3 @@ function Stat({ value, label }: { value: string; label: string }) {
   );
 }
 
-function PriceCard({
-  name,
-  price,
-  period,
-  features,
-  cta,
-  highlighted,
-}: {
-  name: string;
-  price: string;
-  period: string;
-  features: string[];
-  cta: string;
-  highlighted: boolean;
-}) {
-  return (
-    <div
-      className={`rounded-card border p-6 ${
-        highlighted
-          ? 'border-copper bg-surface shadow-lg ring-2 ring-copper/20'
-          : 'border-border bg-surface'
-      }`}
-    >
-      {highlighted && (
-        <span className="mb-4 inline-block rounded-full bg-copper px-3 py-1 text-xs font-medium text-white">
-          Populair
-        </span>
-      )}
-      <h3 className="font-display text-lg font-bold text-navy">{name}</h3>
-      <div className="mt-2">
-        <span className="font-display text-3xl font-bold text-navy">{price}</span>
-        <span className="text-sm text-navy/60">{period}</span>
-      </div>
-      <ul className="mt-6 space-y-3">
-        {features.map((f) => (
-          <li key={f} className="flex items-start gap-2 text-sm text-navy/80">
-            <CheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-copper" />
-            {f}
-          </li>
-        ))}
-      </ul>
-      <a
-        href={`${APP_URL}/aanmelden`}
-        className={`mt-6 block rounded-card py-3 text-center text-sm font-medium transition-colors ${
-          highlighted
-            ? 'bg-copper text-white hover:bg-copper-mid'
-            : 'border border-border text-navy hover:border-copper/30'
-        }`}
-      >
-        {cta}
-      </a>
-    </div>
-  );
-}
